@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: solaire-shop-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: solaire-db
+          property: connectionString
+    # Indique à Render de servir aussi les fichiers statiques du dossier frontend
+    staticPublishNum: 1
+
+databases:
+  - name: solaire-db
+    plan: free
